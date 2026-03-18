@@ -1,21 +1,46 @@
 package ru.mihail.NauJavaProject.model;
 
-import java.util.Objects;
+import jakarta.persistence.*;
 
-public class Book {
+import java.util.Date;
+import java.util.HashSet;
+import java.util.Set;
 
-    private Long id;
+@Entity
+@Table(name = "book")
+public class Book extends BaseEntity {
 
     private String title;
 
     private int pagesCount;
 
-    public Long getId() {
-        return id;
+    private Date publicationDate;
+
+    @OneToMany(mappedBy = "book")
+    private Set<Review> reviews = new HashSet<>();
+
+    @OneToMany(mappedBy = "book")
+    private Set<Rent> rents = new HashSet<>();
+
+    @OneToMany(mappedBy = "book")
+    private Set<Favourite> favourites = new HashSet<>();
+
+    @ManyToMany
+    @JoinTable(
+            name = "book_category",
+            joinColumns = @JoinColumn(name = "book_id"),
+            inverseJoinColumns = @JoinColumn(name = "category_id")
+    )
+    private Set<Category> categories = new HashSet<>();
+
+    public void addCategory(Category category) {
+        categories.add(category);
+        category.getBooks().add(this);
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public void removeCategory(Category category) {
+        categories.remove(category);
+        category.getBooks().remove(this);
     }
 
     public String getTitle() {
@@ -34,25 +59,43 @@ public class Book {
         this.pagesCount = pagesCount;
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Book book = (Book) o;
-        return Objects.equals(id, book.id);
+    public Set<Review> getReviews() {
+        return reviews;
     }
 
-    @Override
-    public int hashCode() {
-        return Objects.hashCode(id);
+    public void setReviews(Set<Review> reviews) {
+        this.reviews = reviews;
     }
 
-    @Override
-    public String toString() {
-        return "Book{" +
-                "id=" + id +
-                ", title='" + title + '\'' +
-                ", pagesCount=" + pagesCount +
-                '}';
+    public Set<Rent> getRents() {
+        return rents;
+    }
+
+    public void setRents(Set<Rent> rents) {
+        this.rents = rents;
+    }
+
+    public Set<Favourite> getFavourites() {
+        return favourites;
+    }
+
+    public void setFavourites(Set<Favourite> favourites) {
+        this.favourites = favourites;
+    }
+
+    public Date getPublicationDate() {
+        return publicationDate;
+    }
+
+    public void setPublicationDate(Date publicationDate) {
+        this.publicationDate = publicationDate;
+    }
+
+    public Set<Category> getCategories() {
+        return categories;
+    }
+
+    public void setCategories(Set<Category> categories) {
+        this.categories = categories;
     }
 }
