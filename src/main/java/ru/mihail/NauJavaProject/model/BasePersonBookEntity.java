@@ -2,17 +2,29 @@ package ru.mihail.NauJavaProject.model;
 
 import jakarta.persistence.*;
 
+/**
+ * Базовый класс для сущностей с составным идентификатором
+ */
 @MappedSuperclass
 public class BasePersonBookEntity {
 
+    /**
+     * Составной идентификатор
+     */
     @EmbeddedId
     private PersonBookId id;
 
+    /**
+     * Пользователь
+     */
     @ManyToOne
     @MapsId("personId")
     @JoinColumn(name = "person_id")
     private Person person;
 
+    /**
+     * Книга
+     */
     @ManyToOne
     @MapsId("bookId")
     @JoinColumn(name = "book_id")

@@ -6,23 +6,43 @@ import java.util.Date;
 import java.util.HashSet;
 import java.util.Set;
 
+/**
+ * Сущность пользователя
+ */
 @Entity
 @Table(name = "person")
 public class Person extends BaseEntity {
 
+    /**
+     * Имя
+     */
     private String name;
 
+    /**
+     * Фамилия
+     */
     private String surname;
 
-    @Column(name = "birth_date")
+    /**
+     * Дата рождения
+     */
     private Date birthDate;
 
+    /**
+     * Отзывы
+     */
     @OneToMany(mappedBy = "person")
     private Set<Review> reviews = new HashSet<>();
 
+    /**
+     * Забронированные книги
+     */
     @OneToMany(mappedBy = "person")
     private Set<Rent> rents = new HashSet<>();
 
+    /**
+     * Избранные книги
+     */
     @OneToMany(mappedBy = "person")
     private Set<Favourite> favourites = new HashSet<>();
 

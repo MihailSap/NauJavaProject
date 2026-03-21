@@ -4,18 +4,32 @@ import jakarta.persistence.*;
 
 import java.util.Date;
 
+/**
+ * Сущность отзыва
+ */
 @Entity
 @Table(name = "review")
 public class Review extends BasePersonBookEntity{
 
+    /**
+     * Рейтинг
+     */
     private Integer rating;
 
+    /**
+     * Заголовок
+     */
     private String title;
 
+    /**
+     * Тело отзыва
+     */
     @Column(columnDefinition = "text")
     private String body;
 
-    @Column(name = "create_date")
+    /**
+     * Дата создания отзыва
+     */
     private Date createDate;
 
     public Integer getRating() {

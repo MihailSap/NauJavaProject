@@ -7,16 +7,31 @@ import jakarta.persistence.Table;
 import java.util.HashSet;
 import java.util.Set;
 
+/**
+ * Сущность категории
+ */
 @Entity
 @Table(name = "category")
 public class Category extends BaseEntity {
 
+    /**
+     * Название
+     */
     private String name;
 
+    /**
+     * Описание
+     */
     private String description;
 
+    /**
+     * Код
+     */
     private String code;
 
+    /**
+     * Связь с книгами
+     */
     @ManyToMany(mappedBy = "categories")
     private Set<Book> books = new HashSet<>();
 

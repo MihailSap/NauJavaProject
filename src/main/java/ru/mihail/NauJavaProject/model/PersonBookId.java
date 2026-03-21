@@ -1,18 +1,24 @@
 package ru.mihail.NauJavaProject.model;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 
 import java.io.Serializable;
 import java.util.Objects;
 
+/**
+ * Составной идентификатор
+ */
 @Embeddable
 public class PersonBookId implements Serializable {
 
-    @Column(name = "person_id")
+    /**
+     * ID пользователя
+     */
     private Long personId;
 
-    @Column(name = "book_id")
+    /**
+     * ID книги
+     */
     private Long bookId;
 
     @Override

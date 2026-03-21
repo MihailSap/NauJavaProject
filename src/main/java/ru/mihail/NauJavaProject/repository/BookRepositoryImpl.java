@@ -12,6 +12,10 @@ import ru.mihail.NauJavaProject.model.Book;
 
 import java.util.List;
 
+/**
+ * Реализация {@link BookRepositoryCustom}.
+ * Включает в себя работу с Criteria API
+ */
 @Repository
 public class BookRepositoryImpl implements BookRepositoryCustom {
 

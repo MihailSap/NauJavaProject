@@ -6,25 +6,49 @@ import java.util.Date;
 import java.util.HashSet;
 import java.util.Set;
 
+/**
+ * Сущность книги
+ */
 @Entity
 @Table(name = "book")
 public class Book extends BaseEntity {
 
+    /**
+     * Название
+     */
     private String title;
 
+    /**
+     * Количество страниц
+     */
     private int pagesCount;
 
+    /**
+     * Дата публикации
+     */
     private Date publicationDate;
 
+    /**
+     * Отзывы на книгу
+     */
     @OneToMany(mappedBy = "book")
     private Set<Review> reviews = new HashSet<>();
 
+    /**
+     * Информация о бронированиях
+     */
     @OneToMany(mappedBy = "book")
     private Set<Rent> rents = new HashSet<>();
 
+    /**
+     * Информация о добавлении книги в избранное
+     */
     @OneToMany(mappedBy = "book")
     private Set<Favourite> favourites = new HashSet<>();
 
+    /**
+     * Категории
+     */
     @ManyToMany
     @JoinTable(
             name = "book_category",
@@ -33,11 +57,17 @@ public class Book extends BaseEntity {
     )
     private Set<Category> categories = new HashSet<>();
 
+    /**
+     * Добавление категории для книги
+     */
     public void addCategory(Category category) {
         categories.add(category);
         category.getBooks().add(this);
     }
 
+    /**
+     * Удаление категории для книги
+     */
     public void removeCategory(Category category) {
         categories.remove(category);
         category.getBooks().remove(this);

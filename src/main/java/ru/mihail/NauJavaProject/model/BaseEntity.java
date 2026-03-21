@@ -7,9 +7,16 @@ import jakarta.persistence.MappedSuperclass;
 
 import java.util.Objects;
 
+/**
+ * Базовый класс для сущностей
+ */
 @MappedSuperclass
 public class BaseEntity {
 
+    /**
+     * Идентификатор сущности.
+     * Определяется при создании
+     */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

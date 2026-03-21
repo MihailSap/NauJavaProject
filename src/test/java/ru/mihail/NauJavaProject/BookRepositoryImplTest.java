@@ -20,6 +20,9 @@ public class BookRepositoryImplTest {
     @Autowired
     private BookRepositoryImpl bookRepositoryImpl;
 
+    /**
+     * Создание двух книг
+     */
     void createBooks(){
         Book book1 = new Book();
         book1.setTitle("book1");
@@ -32,10 +35,16 @@ public class BookRepositoryImplTest {
         bookRepository.save(book2);
     }
 
+    /**
+     * Удаление всех книг
+     */
     void deleteBooks(){
         bookRepository.deleteAll();
     }
 
+    /**
+     * Проверка успешного сценария поиска по названию
+     */
     @Test
     void testFindByTitleSuccess(){
         createBooks();
@@ -48,6 +57,9 @@ public class BookRepositoryImplTest {
         deleteBooks();
     }
 
+    /**
+     * Проверка неуспешного сценария поиска по названию
+     */
     @Test
     void testFindByTitleFailure(){
         createBooks();
@@ -57,6 +69,9 @@ public class BookRepositoryImplTest {
         deleteBooks();
     }
 
+    /**
+     * Проверка успешного сценария поиска книги, количество страниц которой больше указанного
+     */
     @Test
     void testFindBooksWithMorePagesThanSuccess(){
         createBooks();
@@ -67,6 +82,9 @@ public class BookRepositoryImplTest {
         deleteBooks();
     }
 
+    /**
+     * Проверка неуспешного сценария поиска книги, количество страниц которой больше указанного
+     */
     @Test
     void testFindBooksWithMorePagesThanFailure(){
         createBooks();
