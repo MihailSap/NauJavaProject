@@ -1,5 +1,6 @@
 package ru.mihail.NauJavaProject.service;
 
+import ru.mihail.NauJavaProject.dto.PersonCreateRequest;
 import ru.mihail.NauJavaProject.model.Person;
 
 /**
@@ -8,7 +9,12 @@ import ru.mihail.NauJavaProject.model.Person;
 public interface PersonService {
 
     /**
-     * Получение всех {@link Person}
+     * Получение {@link Person} по полю {@code name}
      */
-    Iterable<Person> getAllPersons();
+    Person getByName(String name);
+
+    /**
+     * Создание нового {@link Person}
+     */
+    Person create(PersonCreateRequest personCreateRequest);
 }

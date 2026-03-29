@@ -29,6 +29,16 @@ public class Person extends BaseEntity {
     private Date birthDate;
 
     /**
+     * Пароль
+     */
+    private String password;
+
+    /**
+     * Роль
+     */
+    private Role role = Role.USER;
+
+    /**
      * Отзывы
      */
     @OneToMany(mappedBy = "person")
@@ -92,5 +102,21 @@ public class Person extends BaseEntity {
 
     public void setFavourites(Set<Favourite> favourites) {
         this.favourites = favourites;
+    }
+
+    public Role getRole() {
+        return role;
+    }
+
+    public void setRole(Role roles) {
+        this.role = roles;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
     }
 }

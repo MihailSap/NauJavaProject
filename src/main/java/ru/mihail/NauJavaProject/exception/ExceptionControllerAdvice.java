@@ -28,12 +28,12 @@ public class ExceptionControllerAdvice {
     }
 
     /**
-     * Обработка исключения {@link BookNotFoundException}
+     * Обработка исключения {@link NotFoundException}
      */
-    @ExceptionHandler(BookNotFoundException.class)
+    @ExceptionHandler(NotFoundException.class)
     @ResponseBody
     @ResponseStatus(HttpStatus.NOT_FOUND)
-    public ExceptionResponse exception(BookNotFoundException e) {
+    public ExceptionResponse exception(NotFoundException e) {
         logger.warn(e.getMessage());
         return ExceptionResponse.create(e);
     }

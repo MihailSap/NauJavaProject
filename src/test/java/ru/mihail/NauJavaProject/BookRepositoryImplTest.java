@@ -6,7 +6,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
 import ru.mihail.NauJavaProject.model.Book;
 import ru.mihail.NauJavaProject.repository.BookRepository;
-import ru.mihail.NauJavaProject.repository.BookRepositoryImpl;
+import ru.mihail.NauJavaProject.repository.impl.BookRepositoryImpl;
 
 import java.util.List;
 

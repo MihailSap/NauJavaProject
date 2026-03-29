@@ -1,4 +1,4 @@
-package ru.mihail.NauJavaProject.repository;
+package ru.mihail.NauJavaProject.repository.impl;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.criteria.CriteriaBuilder;
@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import ru.mihail.NauJavaProject.model.Book;
+import ru.mihail.NauJavaProject.repository.BookRepositoryCustom;
 
 import java.util.List;
 
