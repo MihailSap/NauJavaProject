@@ -19,4 +19,9 @@ public interface BookService {
      * Получение книг, количество страниц которых превышает указанное
      */
     List<Book> findWithGreaterPages(int pages) throws BookNotFoundException;
+
+    /**
+     * Получение количества книг
+     */
+    long getBooksCount();
 }

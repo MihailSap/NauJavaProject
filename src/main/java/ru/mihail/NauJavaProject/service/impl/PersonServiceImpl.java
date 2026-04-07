@@ -39,4 +39,9 @@ public class PersonServiceImpl implements PersonService {
         person.setPassword(passwordEncoder.encode(personCreateRequest.password()));
         return personRepository.save(person);
     }
+
+    @Override
+    public long getPersonsCount() {
+        return personRepository.count();
+    }
 }

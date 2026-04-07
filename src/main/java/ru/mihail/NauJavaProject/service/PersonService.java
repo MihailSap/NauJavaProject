@@ -17,4 +17,9 @@ public interface PersonService {
      * Создание нового {@link Person}
      */
     Person create(PersonCreateRequest personCreateRequest);
+
+    /**
+     * Получение количества зарегистрированных пользователей
+     */
+    long getPersonsCount();
 }

@@ -29,7 +29,8 @@ public class SpringSecurityConfig {
                         .requestMatchers("/swagger-ui/**").hasRole("ADMIN")
                         .requestMatchers(
                                 "/auth/login",
-                                "/auth/register"
+                                "/auth/register",
+                                "/reports/**"
                         ).permitAll()
                         .anyRequest().authenticated()
                 )
