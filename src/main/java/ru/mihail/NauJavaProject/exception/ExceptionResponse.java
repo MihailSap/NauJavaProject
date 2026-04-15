@@ -27,4 +27,8 @@ public class ExceptionResponse {
     public static ExceptionResponse create(String message) {
         return new ExceptionResponse(message);
     }
+
+    public String getMessage() {
+        return message;
+    }
 }

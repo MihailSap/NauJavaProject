@@ -7,11 +7,22 @@
 <div th:if="${message}">
     <div th:text="${message}"></div>
 </div>
-<div>Нет аккаунта? <a th:href="@{/auth/register}">Зарегистрируйтесь</a></div>
+<div>
+    <b id="description">Нет аккаунта?</b>
+    <a th:href="@{/auth/register}">Зарегистрируйтесь</a>
+</div>
 <form th:action="@{/auth/login}" method="post">
-    <div><label> Имя : <input type="text" name="name"/> </label></div>
-    <div><label> Пароль: <input type="password" name="password"/> </label></div>
-    <div><input type="submit" value="Войти"/></div>
+    <div>
+        <label for="name">Имя:</label>
+        <input type="text" name="name" id="name"/>
+    </div>
+    <div>
+        <label for="password">Пароль:</label>
+        <input type="password" name="password" id="password"/>
+    </div>
+    <div>
+        <input type="submit" value="Войти" id="login-button"/>
+    </div>
 </form>
 </body>
 </html>

@@ -6,11 +6,11 @@
 <body>
 <div th:if="${person}">
     <div>Id: <span th:text="${person.id}"></span></div>
-    <div>Имя:<span th:text="${person.name}"></span></div>
-    <div>Фамилия: <span th:text="${person.surname}"></span></div>
+    <div>Имя:<span id="name" th:text="${person.name}"></span></div>
+    <div>Фамилия: <span id="surname" th:text="${person.surname}"></span></div>
 </div>
 <form th:action="@{/auth/logout}" method="post">
-    <input type="submit" value="Выйти"/>
+    <input type="submit" value="Выйти" id="logout-button"/>
 </form>
 </body>
 </html>
