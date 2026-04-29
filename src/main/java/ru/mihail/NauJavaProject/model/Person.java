@@ -14,17 +14,21 @@ public class Person extends BaseEntity {
 
     private String surname;
 
-    @Column(name = "birth_date")
     private Date birthDate;
 
-    @OneToMany(mappedBy = "person")
-    private Set<Review> reviews = new HashSet<>();
+    @ManyToMany
+    @JoinTable(
+            name = "favourite",
+            joinColumns = @JoinColumn(name = "person_id"),
+            inverseJoinColumns = @JoinColumn(name = "book_id")
+    )
+    private Set<Book> favouriteBooks = new HashSet<>();
 
     @OneToMany(mappedBy = "person")
     private Set<Rent> rents = new HashSet<>();
 
     @OneToMany(mappedBy = "person")
-    private Set<Favourite> favourites = new HashSet<>();
+    private Set<Review> reviews = new HashSet<>();
 
     public String getName() {
         return name;
@@ -50,12 +54,12 @@ public class Person extends BaseEntity {
         this.birthDate = birthDate;
     }
 
-    public Set<Review> getReviews() {
-        return reviews;
+    public Set<Book> getFavouriteBooks() {
+        return favouriteBooks;
     }
 
-    public void setReviews(Set<Review> reviews) {
-        this.reviews = reviews;
+    public void setFavouriteBooks(Set<Book> favouriteBooks) {
+        this.favouriteBooks = favouriteBooks;
     }
 
     public Set<Rent> getRents() {
@@ -66,11 +70,11 @@ public class Person extends BaseEntity {
         this.rents = rents;
     }
 
-    public Set<Favourite> getFavourites() {
-        return favourites;
+    public Set<Review> getReviews() {
+        return reviews;
     }
 
-    public void setFavourites(Set<Favourite> favourites) {
-        this.favourites = favourites;
+    public void setReviews(Set<Review> reviews) {
+        this.reviews = reviews;
     }
 }

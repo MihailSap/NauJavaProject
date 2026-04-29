@@ -3,6 +3,7 @@ package ru.mihail.NauJavaProject;
 import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.annotation.Transactional;
 import ru.mihail.NauJavaProject.model.Book;
 import ru.mihail.NauJavaProject.repository.BookRepository;
@@ -12,6 +13,7 @@ import java.util.List;
 
 @SpringBootTest
 @Transactional
+@ActiveProfiles("test")
 public class BookRepositoryImplTest {
 
     @Autowired

@@ -1,28 +1,54 @@
 package ru.mihail.NauJavaProject.model;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 
 import java.util.Date;
 
 @Entity
 @Table(name = "review")
-public class Review extends BasePersonBookEntity{
+public class Review extends BaseEntity {
 
-    private Integer rating;
+    private int rating;
 
     private String title;
 
-    @Column(columnDefinition = "text")
     private String body;
 
-    @Column(name = "create_date")
     private Date createDate;
 
-    public Integer getRating() {
+    @ManyToOne
+    @JoinColumn(name = "book_id", nullable = false)
+    private Book book;
+
+    @ManyToOne
+    @JoinColumn(name = "person_id", nullable = false)
+    private Person person;
+
+
+    public Book getBook() {
+        return book;
+    }
+
+    public void setBook(Book book) {
+        this.book = book;
+    }
+
+    public Person getPerson() {
+        return person;
+    }
+
+    public void setPerson(Person person) {
+        this.person = person;
+    }
+
+    public int getRating() {
         return rating;
     }
 
-    public void setRating(Integer rating) {
+    public void setRating(int rating) {
         this.rating = rating;
     }
 

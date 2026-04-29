@@ -16,15 +16,6 @@ public class Book extends BaseEntity {
 
     private Date publicationDate;
 
-    @OneToMany(mappedBy = "book")
-    private Set<Review> reviews = new HashSet<>();
-
-    @OneToMany(mappedBy = "book")
-    private Set<Rent> rents = new HashSet<>();
-
-    @OneToMany(mappedBy = "book")
-    private Set<Favourite> favourites = new HashSet<>();
-
     @ManyToMany
     @JoinTable(
             name = "book_category",
@@ -32,6 +23,15 @@ public class Book extends BaseEntity {
             inverseJoinColumns = @JoinColumn(name = "category_id")
     )
     private Set<Category> categories = new HashSet<>();
+
+    @ManyToMany(mappedBy = "favouriteBooks")
+    private Set<Person> persons = new HashSet<>();
+
+    @OneToMany(mappedBy = "book")
+    private Set<Rent> rents = new HashSet<>();
+
+    @OneToMany(mappedBy = "book")
+    private Set<Review> reviews = new HashSet<>();
 
     public void addCategory(Category category) {
         categories.add(category);
@@ -59,30 +59,6 @@ public class Book extends BaseEntity {
         this.pagesCount = pagesCount;
     }
 
-    public Set<Review> getReviews() {
-        return reviews;
-    }
-
-    public void setReviews(Set<Review> reviews) {
-        this.reviews = reviews;
-    }
-
-    public Set<Rent> getRents() {
-        return rents;
-    }
-
-    public void setRents(Set<Rent> rents) {
-        this.rents = rents;
-    }
-
-    public Set<Favourite> getFavourites() {
-        return favourites;
-    }
-
-    public void setFavourites(Set<Favourite> favourites) {
-        this.favourites = favourites;
-    }
-
     public Date getPublicationDate() {
         return publicationDate;
     }
@@ -97,5 +73,29 @@ public class Book extends BaseEntity {
 
     public void setCategories(Set<Category> categories) {
         this.categories = categories;
+    }
+
+    public Set<Person> getPersons() {
+        return persons;
+    }
+
+    public void setPersons(Set<Person> persons) {
+        this.persons = persons;
+    }
+
+    public Set<Rent> getRents() {
+        return rents;
+    }
+
+    public void setRents(Set<Rent> rents) {
+        this.rents = rents;
+    }
+
+    public Set<Review> getReviews() {
+        return reviews;
+    }
+
+    public void setReviews(Set<Review> reviews) {
+        this.reviews = reviews;
     }
 }
